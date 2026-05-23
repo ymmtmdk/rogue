@@ -9,7 +9,16 @@
 #include <ctype.h>
 #include <string.h>
 #include "rogue.h"
+#include <unistd.h>
 
+/*
+ * Sentinel sequence for external process synchronization.
+ * This CSI private-parameter sequence (CSI > 0 S) is ignored by
+ * standard terminal emulators and pyte, causing zero visual impact.
+ * It signals to the controlling Python bridge that Rogue is about
+ * to block on input (getch), meaning all screen output is complete.
+ */
+#define SENTINEL_SEQ "\033[>0S"
 /*
  * msg:
  *	Display a message at the top of the screen.
@@ -152,6 +161,8 @@ readchar()
 {
     char ch;
 
+    fflush(stdout);
+    write(STDOUT_FILENO, SENTINEL_SEQ, 5);
     ch = (char) md_readchar();
 
     if (ch == 3)

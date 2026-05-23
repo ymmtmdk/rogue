@@ -687,6 +687,8 @@ md_getpass(char *prompt)
 
    return password_buffer;
 #else
+   fflush(stdout);
+   write(STDOUT_FILENO, "\033[>0S", 5);
    return( (char *) getpass(prompt) );
 #endif
 }
