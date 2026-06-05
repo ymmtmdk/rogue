@@ -440,6 +440,8 @@ over:
 	    door_stop = FALSE;
 	if (!after)
 	    ntimes++;
+	else
+	    turn_count++;
     }
     do_daemons(AFTER);
     do_fuses(AFTER);

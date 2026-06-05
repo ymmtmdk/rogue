@@ -114,8 +114,9 @@ int lastscore = -1;			/* Score before this turn */
 int no_command = 0;			/* Number of turns asleep */
 int no_move = 0;			/* Number of turns held in place */
 int purse = 0;				/* How much gold he has */
-int quiet = 0;				/* Number of quiet turns */
-int vf_hit = 0;				/* Number of time flytrap has hit */
+int quiet = 0;			/* Number of quiet turns */
+int turn_count = 0;			/* Turn counter for test automation */
+int vf_hit = 0;			/* Number of time flytrap has hit */
 
 int dnum;				/* Dungeon number */
 int seed;				/* Random number seed */

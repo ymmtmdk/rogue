@@ -687,9 +687,25 @@ md_getpass(char *prompt)
 
    return password_buffer;
 #else
+   static char buf[128];
+   char *nl;
    fflush(stdout);
    write(STDOUT_FILENO, "\033[>0S", 5);
-   return( (char *) getpass(prompt) );
+   
+   if (prompt) {
+       fputs(prompt, stderr);
+       fflush(stderr);
+   }
+   
+   if (fgets(buf, sizeof(buf), stdin) != NULL) {
+       nl = strchr(buf, '\n');
+       if (nl) *nl = '\0';
+       nl = strchr(buf, '\r');
+       if (nl) *nl = '\0';
+       return buf;
+   }
+   
+   return NULL;
 #endif
 }
 

@@ -125,7 +125,7 @@
 #define LAMPDIST	3
 #ifdef MASTER
 #ifndef PASSWD
-#define	PASSWD		"mTBellIQOsLNA"
+#define	PASSWD		"mT6BkLFrHNMi2"
 #endif
 #endif
 
@@ -475,7 +475,7 @@ extern char	dir_ch, file_name[], home[], huh[], *inv_t_name[],
 extern int	a_class[], count, food_left, hungry_state, inpack,
 		inv_type, lastscore, level, max_hit, max_level, mpos,
 		n_objs, no_command, no_food, no_move, noscore, ntraps, purse,
-		quiet, vf_hit;
+		quiet, turn_count, vf_hit;
 
 extern unsigned int	numscores;
 
@@ -500,6 +500,13 @@ extern struct monster	monsters[];
 
 extern struct obj_info	arm_info[], pot_info[], ring_info[],
 			scr_info[], things[], ws_info[], weap_info[];
+
+/*
+ * Structured output for test automation
+ */
+void	emit_structured_status(void);
+void	emit_structured_inventory(void);
+int	is_structured_output(void);
 
 /*
  * Function types

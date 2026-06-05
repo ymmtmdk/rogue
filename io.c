@@ -248,6 +248,43 @@ status()
 
     clrtoeol();
     move(oy, ox);
+    
+    if (is_structured_output()) {
+        emit_structured_status();
+    }
+}
+
+/*
+ * 構造化出力 (テスト用)
+ * OSC シーケンス: ESC ] <code> ; <data> BEL
+ * pyte のByteStream がこれらを無視するため画面表示には影響しない。
+ * Bridge 側で _output_buffer からパースして利用する。
+ */
+#define STRUCTURED_STATUS_CODE  "777"
+
+static int structured_output_enabled = -1;  /* -1: 未チェック */
+
+int
+is_structured_output(void)
+{
+    if (structured_output_enabled == -1)
+        structured_output_enabled = (getenv("ROGUE_STRUCTURED_OUTPUT") != NULL);
+    return structured_output_enabled;
+}
+
+/* status() の末尾に呼ばれる */
+void
+emit_structured_status(void)
+{
+    int arm_val = (cur_armor != NULL ? cur_armor->o_arm : pstats.s_arm);
+    fprintf(stdout, "\033]" STRUCTURED_STATUS_CODE ";STATUS|"
+            "level=%d|gold=%d|hp=%d|maxhp=%d|str=%u|maxstr=%u|"
+            "arm=%d|explvl=%d|exp=%d|hunger=%d|turn=%d\007",
+            level, purse, pstats.s_hpt, max_hp,
+            pstats.s_str, max_stats.s_str,
+            10 - arm_val, pstats.s_lvl, pstats.s_exp,
+            hungry_state, turn_count);
+    fflush(stdout);
 }
 
 /*

@@ -240,6 +240,35 @@ pack_char()
 }
 
 /*
+ * emit_structured_inventory:
+ *	Emit inventory as structured data
+ */
+void
+emit_structured_inventory(void)
+{
+    THING *obj;
+    char buf[256];
+    
+    if (!is_structured_output())
+        return;
+        
+    for (obj = pack; obj != NULL; obj = next(obj))
+    {
+        char *name = inv_name(obj, FALSE);
+        int equipped = 0;
+        if (obj == cur_weapon) equipped = 1;
+        else if (obj == cur_armor) equipped = 2;
+        else if (obj == cur_ring[LEFT]) equipped = 3;
+        else if (obj == cur_ring[RIGHT]) equipped = 4;
+        
+        snprintf(buf, sizeof(buf), "\033]777;INV|%c|%d|%d|%s\007",
+                 obj->o_packch, obj->o_type, equipped, name);
+        fputs(buf, stdout);
+    }
+    fflush(stdout);
+}
+
+/*
  * inventory:
  *	List what is in the pack.  Return TRUE if there is something of
  *	the given type.
@@ -248,6 +277,8 @@ bool
 inventory(THING *list, int type)
 {
     static char inv_temp[MAXSTR];
+
+    emit_structured_inventory();
 
     n_objs = 0;
     for (; list != NULL; list = next(list))
